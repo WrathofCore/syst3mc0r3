@@ -338,9 +338,62 @@
   .win .ctl button:hover{background:var(--r); border-color:var(--r); color:var(--bone);}
   .win .body{flex:1; position:relative; overflow:hidden; container-type:size;}
   .win:not(.active) .body::after{content:""; position:absolute; inset:0; background:rgba(4,4,6,.24); pointer-events:none; z-index:15;}
-  .rz{position:absolute; right:2px; bottom:2px; width:16px; height:16px; cursor:nwse-resize; display:none; z-index:25;
-     background:linear-gradient(135deg, transparent 55%, rgba(207,202,191,.35) 55% 62%, transparent 62% 72%, rgba(207,202,191,.35) 72% 79%, transparent 79%);}
+  .rz{position:absolute; z-index:26; display:none;}
   .win.fl .rz{display:block;}
+  .rz[data-e=n]{top:0; left:14px; right:14px; height:6px;}   .rz[data-e=s]{bottom:0; left:14px; right:14px; height:6px;}
+  .rz[data-e=e]{right:0; top:14px; bottom:14px; width:6px;}  .rz[data-e=w]{left:0; top:14px; bottom:14px; width:6px;}
+  .rz[data-e=ne]{top:0; right:0; width:14px; height:14px;}   .rz[data-e=nw]{top:0; left:0; width:14px; height:14px;}
+  .rz[data-e=sw]{bottom:0; left:0; width:14px; height:14px;}
+  .rz[data-e=se]{bottom:0; right:0; width:16px; height:16px;
+     background:linear-gradient(135deg, transparent 55%, rgba(207,202,191,.35) 55% 62%, transparent 62% 72%, rgba(207,202,191,.35) 72% 79%, transparent 79%);}
+  .wm-live .win{transition:none !important;}
+  .wm-drag *{user-select:none !important;}
+
+  /* gaps between tiles are handles */
+  .spl-layer{position:absolute; inset:0; pointer-events:none;}
+  .spl{position:absolute; pointer-events:auto; z-index:12;}
+  .spl::after{content:""; position:absolute; background:var(--r); opacity:0; transition:opacity .18s; box-shadow:0 0 12px var(--r);}
+  .spl[data-cur=ew]::after{left:50%; top:10px; bottom:10px; width:2px; margin-left:-1px;}
+  .spl[data-cur=ns]::after{top:50%; left:10px; right:10px; height:2px; margin-top:-1px;}
+  .spl:hover::after,.spl.on::after{opacity:.75;}
+
+  /* scratchpad (hyprland's special workspace) */
+  .ws.special{z-index:300; transform:none; background:rgba(3,3,5,.55); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+     opacity:0; transition:opacity .28s, visibility 0s linear .28s;}
+  .ws.special.show{visibility:visible; opacity:1; pointer-events:auto; transition:opacity .28s, visibility 0s;}
+  .ws.special .ws-empty,.sp-tag{pointer-events:none;}
+  .sp-tag{position:absolute; left:0; right:0; text-align:center; font-size:8px; letter-spacing:.3em; color:var(--dim); text-transform:uppercase;}
+  .ws-btn.sp{display:none; font-family:var(--mono); font-size:12px;}
+  .ws-btn.sp.occ,.ws-btn.sp.on{display:flex;}
+  .ws-btn.sp sup{font-family:var(--mono); font-size:7px; margin:-6px 0 0 1px; color:var(--r);}
+  .ws-btn.drop{background:var(--g) !important; color:#000 !important;}
+
+  /* window menu */
+  #ctx{position:fixed; z-index:480; display:none; min-width:230px; padding:5px; border-radius:4px; background:rgba(7,7,9,.94);
+     backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid var(--edge);
+     box-shadow:0 20px 60px rgba(0,0,0,.85), 0 0 30px rgba(142,18,48,.25); animation:pop .22s var(--bz);}
+  #ctx.open{display:block;}
+  #ctx .ch{padding:6px 9px 8px; color:var(--r); border-bottom:1px solid rgba(142,18,48,.35); margin-bottom:4px; font-size:8px; letter-spacing:.24em; text-transform:uppercase;}
+  #ctx button{display:flex; justify-content:space-between; gap:18px; width:100%; background:none; border:0; padding:8px 9px; color:var(--bone); cursor:pointer;
+     font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase; text-align:left; border-radius:2px;}
+  #ctx button:hover{background:rgba(142,18,48,.32);}
+  #ctx kbd{border:0; background:none; padding:0; color:var(--dim); text-transform:lowercase; letter-spacing:.06em;}
+  #ctx .crow{display:flex; align-items:center; gap:4px; padding:6px 9px;}
+  #ctx .crow span{flex:1; color:var(--dim); font-size:9px; letter-spacing:.16em; text-transform:uppercase;}
+  #ctx .crow button{width:24px; height:22px; padding:0; justify-content:center; font-family:'Pirata One', serif; font-size:14px; letter-spacing:0; border:1px solid rgba(142,18,48,.4);}
+  #ctx .crow button.on{background:rgba(142,18,48,.4);}
+  #ctx .danger:hover{background:var(--r);}
+  #ctx hr{border:0; border-top:1px solid rgba(142,18,48,.3); margin:4px 0;}
+
+  /* resize arrows on the crosshair */
+  .cursor .rsz{position:absolute; left:50%; top:50%; width:28px; height:28px; margin:-14px 0 0 -14px; display:none;
+     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M3 14h22M3 14l5-5M3 14l5 5M25 14l-5-5M25 14l-5 5' stroke='%23cfcabf' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;}
+  .cursor.rz-on .rsz{display:block;}
+  .cursor.rz-on .ring,.cursor.rz-on::before,.cursor.rz-on::after{opacity:0;}
+  .cursor[data-rz=ns] .rsz{transform:rotate(90deg);}
+  .cursor[data-rz=nwse] .rsz{transform:rotate(45deg);}
+  .cursor[data-rz=nesw] .rsz{transform:rotate(-45deg);}
+  .cursor[data-rz=move] .rsz{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M3 14h22M14 3v22M3 14l4-4M3 14l4 4M25 14l-4-4M25 14l-4 4M14 3l-4 4M14 3l4 4M14 25l-4-4M14 25l4-4' stroke='%23cfcabf' stroke-width='2' fill='none'/%3E%3C/svg%3E");}
 
   /* ============ DETAIL PANEL (same as the old floating detail) ============ */
   .det{position:relative; overflow-y:auto; overscroll-behavior:contain; padding:22px 24px 24px; display:flex; flex-direction:column; justify-content:safe center;}
@@ -543,7 +596,7 @@
 
 <div class="cursor-ghost r" id="cur-r"></div>
 <div class="cursor-ghost b" id="cur-b"></div>
-<div class="cursor" id="cursor"><span class="ring"></span></div>
+<div class="cursor" id="cursor"><span class="ring"></span><span class="rsz"></span></div>
 
 <!-- wallpaper: the old room, now behind the windows -->
 <div class="pipes" id="pipes"></div>
@@ -582,6 +635,7 @@
 </header>
 
 <div id="notify"></div>
+<div id="ctx"></div>
 
 <div id="launcher">
   <div class="lbox">
@@ -1338,91 +1392,177 @@ function detHTML(key, extra=[], opt={}){
 }
 
 /* ============================================================
-   WINDOW MANAGER: dwindle tiling, 5 workspaces, floats
+   WINDOW MANAGER: dwindle tiling, 5 workspaces + a scratchpad, floats
    ============================================================ */
 const GI = 7, WS_N = 5, ROMAN = ['1','2','3','4','5'];
-const WM = { ws:1, wins:[], focus:{}, z:100, n:0, split:.56 };
+const WM = { ws:1, special:false, wins:[], focus:{}, z:100, n:0, ratios:{}, orient:{}, lock:{}, lockN:{}, splits:{} };
 const desk = $('desk'), wsEl = {};
 const DIALOGS = ['imv','about','wallet','keys'];
+const MINW = 280, MINH = 170;
+const CURS = { n:'ns', s:'ns', e:'ew', w:'ew', ne:'nesw', sw:'nesw', nw:'nwse', se:'nwse' };
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const curWs = () => WM.special ? 0 : WM.ws;
 let drag = null;
 let PX = -1, PY = -1, FX = -2, FY = -2;   // pointer now, and pointer at the last focus not made by hovering
 addEventListener('pointermove', e=>{ PX = e.clientX; PY = e.clientY; }, {passive:true, capture:true});
 
-for(let i=1;i<=WS_N;i++){
+/* workspaces 1-5 slide; 0 is the scratchpad, an overlay like hyprland's special workspace */
+for(let i=0;i<=WS_N;i++){
   const d = document.createElement('div');
-  d.className = 'ws empty' + (i===1 ? ' vis' : '');
-  d.style.transform = i===1 ? 'translateX(0)' : 'translateX(100%)';
-  d.innerHTML = `<div class="gbar"></div><div class="ws-empty">workspace <b>${ROMAN[i-1]}</b> is empty<br><span class="hk"></span></div>`;
+  if(i===0){
+    d.className = 'ws special empty';
+    d.innerHTML = `<div class="sp-tag">scratchpad · alt + s hides it</div><div class="gbar"></div><div class="spl-layer"></div>
+      <div class="ws-empty">the scratchpad is empty<br><span class="hk">minimize a window with − or alt + shift + s</span></div>`;
+    d.addEventListener('pointerdown', e=>{ if(e.target===d) setSpecial(false); });
+  } else {
+    d.className = 'ws empty' + (i===1 ? ' vis' : '');
+    d.style.transform = i===1 ? 'translateX(0)' : 'translateX(100%)';
+    d.innerHTML = `<div class="gbar"></div><div class="spl-layer"></div><div class="ws-empty">workspace <b>${ROMAN[i-1]}</b> is empty<br><span class="hk"></span></div>`;
+    const b = document.createElement('button');
+    b.className = 'ws-btn'; b.dataset.ws = i; b.textContent = ROMAN[i-1]; b.title = `Workspace ${ROMAN[i-1]} · alt + ${i}`;
+    b.onclick = () => gotoWS(i);
+    $('wss').appendChild(b);
+  }
+  const L = d.querySelector('.spl-layer');
+  L.addEventListener('pointerdown', e=>{ const h = e.target.closest('.spl'); if(h && e.button===0) startSplit(e, i, +h.dataset.d); });
+  L.addEventListener('dblclick', e=>{ const h = e.target.closest('.spl'); if(!h) return; const R = WM.ratios[i]; if(R) delete R[+h.dataset.d]; layout(i); });
   desk.appendChild(d); wsEl[i] = d;
+}
+{
   const b = document.createElement('button');
-  b.className = 'ws-btn'; b.dataset.ws = i; b.textContent = ROMAN[i-1]; b.title = `Workspace ${ROMAN[i-1]} · alt + ${i}`;
-  b.onclick = () => gotoWS(i);
+  b.className = 'ws-btn sp'; b.dataset.ws = 0; b.title = 'Scratchpad · alt + s'; b.innerHTML = '▣<sup></sup>';
+  b.onclick = () => setSpecial(!WM.special);
   $('wss').appendChild(b);
 }
 function paintHints(){
-  document.querySelectorAll('.ws-empty .hk').forEach(h => h.textContent = isMob()
+  document.querySelectorAll('.ws:not(.special) .ws-empty .hk').forEach(h => h.textContent = isMob()
     ? 'tap the bars up top to launch · swipe for workspaces'
     : 'alt + enter terminal · alt + d launcher · alt + / keybinds');
 }
 paintHints();
 
 const byId = id => WM.wins.find(w=>w.id===id);
-function area(){
+const byEl = el => WM.wins.find(w=>w.el===el);
+function area(ws){
   const m = isMob(), go = m ? 6 : 12, top = (m ? 6 : 8) + 34 + go + (m ? 32 : 0);
-  return { x:go, y:top, w:innerWidth-go*2, h:innerHeight-top-go };
+  const A = { x:go, y:top, w:innerWidth-go*2, h:innerHeight-top-go };
+  if(ws===0 && !m){ const ix = Math.round(A.w*.06), iy = Math.round(A.h*.06); A.x += ix; A.y += iy+12; A.w -= ix*2; A.h -= iy*2+12; }
+  return A;
 }
 function place(w,r){
   const s = w.el.style;
   s.left = Math.round(r.x)+'px'; s.top = Math.round(r.y)+'px';
   s.width = Math.max(80,Math.round(r.w))+'px'; s.height = Math.max(50,Math.round(r.h))+'px';
 }
-function dwindle(list, r, depth){
+/* dwindle: each window takes one side of what's left. every split keeps its own ratio, so gaps can be dragged */
+function dwindle(ws, list, r, d){
   if(!list.length) return;
   if(list.length===1){ place(list[0], r); return; }
-  const ratio = depth===0 ? WM.split : .5;
-  if(r.w >= r.h){
+  const R = WM.ratios[ws] || [], O = WM.orient[ws] || [], K = WM.lock[ws] || [];
+  const ratio = R[d] ?? (d===0 ? .56 : .5);
+  /* horiz = side by side. a flipped split wins, then a split you resized keeps its direction (preserve_split), then the shape decides */
+  const horiz = O[d] ? O[d]==='h' : typeof K[d]==='boolean' ? K[d] : r.w >= r.h;
+  let a, b, line;
+  if(horiz){
     const w1 = (r.w-GI)*ratio;
-    place(list[0], {x:r.x, y:r.y, w:w1, h:r.h});
-    dwindle(list.slice(1), {x:r.x+w1+GI, y:r.y, w:r.w-w1-GI, h:r.h}, depth+1);
+    a = {x:r.x, y:r.y, w:w1, h:r.h}; b = {x:r.x+w1+GI, y:r.y, w:r.w-w1-GI, h:r.h}; line = {x:r.x+w1, y:r.y, w:GI, h:r.h};
   } else {
     const h1 = (r.h-GI)*ratio;
-    place(list[0], {x:r.x, y:r.y, w:r.w, h:h1});
-    dwindle(list.slice(1), {x:r.x, y:r.y+h1+GI, w:r.w, h:r.h-h1-GI}, depth+1);
+    a = {x:r.x, y:r.y, w:r.w, h:h1}; b = {x:r.x, y:r.y+h1+GI, w:r.w, h:r.h-h1-GI}; line = {x:r.x, y:r.y+h1, w:r.w, h:GI};
   }
+  WM.splits[ws].push({ d, horiz, r, line });
+  place(list[0], a);
+  dwindle(ws, list.slice(1), b, d+1);
 }
 function clampFloat(w,A){
-  w.fw = Math.min(w.fw, A.w); w.fh = Math.min(w.fh, A.h);
-  w.fx = Math.max(A.x-w.fw+80, Math.min(A.x+A.w-80, w.fx));
-  w.fy = Math.max(A.y-8, Math.min(A.y+A.h-40, w.fy));
+  w.fw = clamp(w.fw, MINW, A.w); w.fh = clamp(w.fh, MINH, A.h);
+  w.fx = clamp(w.fx, A.x-w.fw+80, A.x+A.w-80);
+  w.fy = clamp(w.fy, A.y-8, A.y+A.h-40);
 }
-function layout(ws=WM.ws){
-  const A = area(), list = WM.wins.filter(w=>w.ws===ws), tiled = list.filter(w=>!w.float);
+function layout(ws=curWs()){
+  const A = area(ws), list = WM.wins.filter(w=>w.ws===ws), tiled = list.filter(w=>!w.float);
   if(WM.focus[ws] && !list.includes(WM.focus[ws])) WM.focus[ws] = null;
   if(!WM.focus[ws] && list.length) WM.focus[ws] = list[list.length-1];
   const f = WM.focus[ws];
+  if(WM.lockN[ws]!==tiled.length){ delete WM.lock[ws]; WM.lockN[ws] = tiled.length; }
+  WM.splits[ws] = [];
   if(isMob()){
     list.forEach(w=>{ place(w,A); w.el.classList.toggle('hid', w!==f); if(!w.float) w.el.style.zIndex = w===f ? 30 : 10; });
   } else {
     list.forEach(w=>w.el.classList.remove('hid'));
-    dwindle(tiled, A, 0);
+    dwindle(ws, tiled, A, 0);
     tiled.forEach(w=>{ if(w.fs){ place(w,A); w.el.style.zIndex = 60; } else w.el.style.zIndex = 10; });
     list.filter(w=>w.float).forEach(w=>{ clampFloat(w,A); place(w,{x:w.fx,y:w.fy,w:w.fw,h:w.fh}); });
   }
+  renderSplitters(ws, tiled.some(w=>w.fs));
+  if(ws===0) wsEl[0].querySelector('.sp-tag').style.top = (A.y-22)+'px';
   wsEl[ws].classList.toggle('empty', !list.length);
-  renderGbar(ws); renderWsBar(); renderTitle();
+  renderGbar(ws); renderWsBar(); renderTitle(); saveSoon();
 }
-function layoutAll(){ for(let i=1;i<=WS_N;i++) layout(i); }
+function layoutAll(){ for(let i=0;i<=WS_N;i++) layout(i); }
+
+/* grab handles that sit in the gaps between tiles */
+function renderSplitters(ws, hide){
+  const L = wsEl[ws].querySelector('.spl-layer'), S = (isMob() || hide) ? [] : WM.splits[ws], p = 5;
+  while(L.children.length < S.length){ const h = document.createElement('div'); h.className = 'spl'; L.appendChild(h); }
+  [...L.children].forEach((h,i)=>{
+    const s = S[i];
+    if(!s){ h.style.display = 'none'; return; }
+    const l = s.line;
+    h.style.display = ''; h.dataset.d = s.d; h.dataset.cur = s.horiz ? 'ew' : 'ns';
+    h.title = 'Drag to resize · double-click to reset';
+    if(s.horiz){ h.style.left = (l.x-p)+'px'; h.style.width = (l.w+p*2)+'px'; h.style.top = l.y+'px'; h.style.height = l.h+'px'; }
+    else { h.style.left = l.x+'px'; h.style.width = l.w+'px'; h.style.top = (l.y-p)+'px'; h.style.height = (l.h+p*2)+'px'; }
+    h.classList.toggle('on', !!(drag && drag.mode==='split' && drag.ws===ws && drag.dd===s.d));
+  });
+}
+function lockSplits(ws){ WM.lock[ws] = (WM.splits[ws]||[]).map(s=>s.horiz); }
+function moveSplit(ws, sp, delta){
+  const R = (WM.ratios[ws] ||= []), span = sp.horiz ? sp.r.w-GI : sp.r.h-GI, cur = R[sp.d] ?? (sp.d===0 ? .56 : .5);
+  R[sp.d] = clamp(cur + delta/span, .12, .88);
+}
+/* which gaps touch this window's left / right / top / bottom edge */
+function edgeSplits(w){
+  const s = w.el.style, x = parseFloat(s.left), y = parseFloat(s.top), W = parseFloat(s.width), H = parseFloat(s.height), o = {}, t = 3;
+  (WM.splits[w.ws]||[]).forEach(sp=>{
+    const L = sp.line;
+    if(sp.horiz){ if(L.y < y+H-1 && L.y+L.h > y+1){ if(Math.abs(L.x+L.w-x)<t) o.l = sp; if(Math.abs(L.x-(x+W))<t) o.r = sp; } }
+    else { if(L.x < x+W-1 && L.x+L.w > x+1){ if(Math.abs(L.y+L.h-y)<t) o.t = sp; if(Math.abs(L.y-(y+H))<t) o.b = sp; } }
+  });
+  return o;
+}
+/* resizeactive: grow or shrink by moving whichever edge can move */
+function resizeActive(w, dx, dy){
+  if(!w || isMob()) return;
+  if(w.float){ w.fw = Math.max(MINW, w.fw+dx); w.fh = Math.max(MINH, w.fh+dy); layout(w.ws); return; }
+  if(w.fs) return;
+  lockSplits(w.ws);
+  const e = edgeSplits(w);
+  if(dx){ if(e.r) moveSplit(w.ws, e.r, dx); else if(e.l) moveSplit(w.ws, e.l, -dx); }
+  if(dy){ if(e.b) moveSplit(w.ws, e.b, dy); else if(e.t) moveSplit(w.ws, e.t, -dy); }
+  layout(w.ws);
+}
+function toggleSplit(w){
+  if(!w || w.float || w.fs || isMob()) return;
+  const tiled = WM.wins.filter(x=>x.ws===w.ws && !x.float);
+  let k = tiled.indexOf(w); if(k===tiled.length-1) k--;
+  const sp = (WM.splits[w.ws]||[]).find(s=>s.d===k); if(!sp) return;
+  (WM.orient[w.ws] ||= [])[k] = sp.horiz ? 'v' : 'h';
+  if(WM.lock[w.ws]) WM.lock[w.ws][k] = !sp.horiz;
+  layout(w.ws); fx(()=>{ SFX.glitch(); stampBlocks(3); });
+}
 
 function renderWsBar(){
   document.querySelectorAll('.ws-btn').forEach(b=>{
-    const n = +b.dataset.ws;
-    b.classList.toggle('on', n===WM.ws);
-    b.classList.toggle('occ', WM.wins.some(w=>w.ws===n));
+    const n = +b.dataset.ws, c = WM.wins.filter(w=>w.ws===n).length;
+    b.classList.toggle('on', n===0 ? WM.special : n===WM.ws);
+    b.classList.toggle('occ', c>0);
+    if(n===0) b.querySelector('sup').textContent = c || '';
   });
 }
 function renderTitle(){
-  const f = WM.focus[WM.ws];
-  $('wtitle').innerHTML = f ? `<b>${esc(f.cls)}</b> · ${esc(f.title)}` : `workspace ${ROMAN[WM.ws-1]}`;
+  const f = WM.focus[curWs()];
+  $('wtitle').innerHTML = f ? `<b>${esc(f.cls)}</b> · ${esc(f.title)}` : WM.special ? 'scratchpad' : `workspace ${ROMAN[WM.ws-1]}`;
 }
 function renderGbar(ws){
   const g = wsEl[ws].querySelector('.gbar');
@@ -1440,7 +1580,7 @@ desk.addEventListener('click', e=>{
 function focusWin(w, how){
   if(!w) return;
   WM.focus[w.ws] = w;
-  WM.wins.forEach(x=>x.el.classList.toggle('active', x===w && x.ws===WM.ws));
+  WM.wins.forEach(x=>x.el.classList.toggle('active', x===w && x.ws===curWs()));
   if(w.float) w.el.style.zIndex = ++WM.z;
   if(isMob()) layout(w.ws); else renderTitle();
   if(how!=='hover'){ FX = PX; FY = PY; }
@@ -1449,14 +1589,16 @@ function focusWin(w, how){
     if(host && host!==w.el) ae.blur();
     const A = APPS[w.app]; if(A.onFocus) fx(()=>A.onFocus(w,how));
   }
+  saveSoon();
 }
 function setTitle(w,t){
   w.title = t; w.el.querySelector('.ttl').textContent = t;
-  if(WM.focus[WM.ws]===w) renderTitle();
+  if(WM.focus[curWs()]===w) renderTitle();
 }
 
 function gotoWS(n, quiet){
-  n = Math.max(1, Math.min(WS_N, n));
+  n = clamp(n, 1, WS_N);
+  if(WM.special) setSpecial(false);
   if(n===WM.ws) return;
   const from = WM.ws, dir = n>from ? 1 : -1, A = wsEl[from], B = wsEl[n];
   WM.ws = n; layout(n);
@@ -1467,9 +1609,20 @@ function gotoWS(n, quiet){
   clearTimeout(A._t); A._t = setTimeout(()=>{ if(WM.ws!==from) A.classList.remove('vis'); }, 600);
   const f = WM.focus[n];
   if(f) focusWin(f,'silent'); else { WM.wins.forEach(x=>x.el.classList.remove('active')); renderTitle(); }
-  renderWsBar();
+  renderWsBar(); saveSoon();
   if(!quiet) fx(()=>{ SFX.glitch(); stampBlocks(3); slipAll(); });
 }
+function setSpecial(on){
+  on = !!on; if(on===WM.special) return;
+  WM.special = on;
+  wsEl[0].classList.toggle('show', on);
+  layout(0);
+  const f = WM.focus[curWs()];
+  if(f) focusWin(f, on ? 'key' : 'silent'); else { WM.wins.forEach(x=>x.el.classList.remove('active')); renderTitle(); }
+  renderWsBar();
+  fx(()=>{ SFX.glitch(); stampBlocks(4); });
+}
+const showWs = n => { if(n===0) setSpecial(true); else gotoWS(n); };
 
 function spawn(app, opts={}){
   const A = APPS[app]; if(!A) return null;
@@ -1477,23 +1630,23 @@ function spawn(app, opts={}){
     const ex = WM.wins.find(w=>w.app===app);
     if(ex){
       if(opts.arg!==undefined && A.update) A.update(ex, opts.arg);
-      if(ex.ws!==WM.ws) gotoWS(ex.ws);
+      if(ex.ws!==curWs()) showWs(ex.ws);
       focusWin(ex,'key'); return ex;
     }
   }
-  const ws = opts.ws || WM.ws;
+  const ws = opts.ws ?? curWs();
   const w = { id:++WM.n, app, ws, cls:A.cls, title:A.title, float:!!A.float && !isMob(), fs:false };
   const el = document.createElement('div');
   el.className = 'win' + (A.accent ? ' '+A.accent : '') + (w.float ? ' fl' : '');
   el.innerHTML = `<div class="bar"><span class="cls"></span><span class="ttl"></span><span class="ctl">
-      <button data-c="float" title="Float · alt + v">◇</button><button data-c="fs" title="Fullscreen · alt + f">□</button><button data-c="close" title="Close · alt + q">✕</button>
-    </span></div><div class="body"></div><div class="rz"></div>`;
+      <button data-c="min" title="Minimize to scratchpad · alt + shift + s">−</button><button data-c="float" title="Float · alt + v">◇</button><button data-c="fs" title="Fullscreen · alt + f">□</button><button data-c="close" title="Close · alt + q">✕</button>
+    </span></div><div class="body"></div>${Object.keys(CURS).map(k=>`<div class="rz" data-e="${k}" data-cur="${CURS[k]}"></div>`).join('')}`;
   w.el = el; w.body = el.querySelector('.body');
   el.querySelector('.cls').textContent = A.cls;
   el.querySelector('.ttl').textContent = A.title;
   wsEl[ws].appendChild(el);
   if(A.float){
-    const ar = area(), [fw,fh] = A.size, j = (WM.n%4)*18 - 27;
+    const ar = area(ws), [fw,fh] = A.size, j = (WM.n%4)*18 - 27;
     w.fw = Math.min(fw, ar.w-24); w.fh = Math.min(fh, ar.h-24);
     w.fx = ar.x + (ar.w-w.fw)/2 + j; w.fy = ar.y + (ar.h-w.fh)/2 + j;
   }
@@ -1502,7 +1655,7 @@ function spawn(app, opts={}){
   bindWin(w);
   el.classList.add('nt'); layout(ws); void el.offsetWidth; el.classList.remove('nt');
   el.classList.add('pop'); setTimeout(()=>el.classList.remove('pop'), 460);
-  if(ws===WM.ws) focusWin(w, opts.how || 'key'); else WM.focus[ws] = w;
+  if(ws===curWs()) focusWin(w, opts.how || 'key'); else WM.focus[ws] = w;
   if(!opts.quiet){
     holdGlitch(600);
     fx(()=>{ SFX.open(); AMBIENT.duck(1.1); });
@@ -1518,17 +1671,17 @@ function kill(w){
   setTimeout(()=>w.el.remove(), 260);
   if(WM.focus[w.ws]===w){ const rest = WM.wins.filter(x=>x.ws===w.ws); WM.focus[w.ws] = rest[rest.length-1] || null; }
   layout(w.ws);
-  if(!isMob() && w.ws===WM.ws){ const u = winAt(PX,PY,w.ws); if(u) WM.focus[w.ws] = u; }
-  if(w.ws===WM.ws && WM.focus[w.ws]) focusWin(WM.focus[w.ws],'silent');
+  if(!isMob() && w.ws===curWs()){ const u = winAt(PX,PY,w.ws); if(u) WM.focus[w.ws] = u; }
+  if(w.ws===curWs() && WM.focus[w.ws]) focusWin(WM.focus[w.ws],'silent');
   fx(()=>{ SFX.back(); AMBIENT.duck(.7); });
   setTimeout(()=>fx(()=>stampBlocks(4)), 200);
 }
-/* fullscreen keeps the bar. Leaving it promotes the window to master. */
 function winAt(x,y,ws){
   const list = WM.wins.filter(w=>w.ws===ws).sort((a,b)=>(+b.el.style.zIndex||0)-(+a.el.style.zIndex||0));
   return list.find(w=>{ const s = w.el.style, l = parseFloat(s.left), t = parseFloat(s.top);
     return x>=l && x<=l+parseFloat(s.width) && y>=t && y<=t+parseFloat(s.height); });
 }
+/* fullscreen keeps the bar. Leaving it promotes the window to master. */
 function toggleFs(w){
   if(!w || isMob()) return;
   if(w.float){ w.float = false; w.el.classList.remove('fl'); }
@@ -1539,39 +1692,45 @@ function toggleFs(w){
     const at = WM.wins.findIndex(x=>x.ws===ws && !x.float);
     WM.wins.splice(at<0 ? WM.wins.length : at, 0, w);
   } else {
-    WM.wins.forEach(x=>{ if(x.ws===ws){ x.fs=false; x.el.classList.remove('isfs'); } });
+    WM.wins.forEach(x=>{ if(x.ws===ws) x.fs = false; });
     w.fs = true;
   }
-  w.el.classList.toggle('isfs', w.fs);
   layout(ws); fx(()=>{ SFX.glitch(); stampBlocks(3); });
 }
 function toggleFloat(w){
   if(!w || isMob()) return;
   w.fs = false; w.float = !w.float;
   if(w.float){
-    const r = w.el.getBoundingClientRect(), ar = area();
-    w.fw = Math.min(r.width, ar.w*.62); w.fh = Math.min(r.height, ar.h*.72);
+    const r = w.el.getBoundingClientRect(), ar = area(w.ws);
+    w.fw = Math.max(MINW, Math.min(r.width, ar.w*.62)); w.fh = Math.max(MINH, Math.min(r.height, ar.h*.72));
     w.fx = r.left + (r.width-w.fw)/2 + 20; w.fy = r.top + (r.height-w.fh)/2 + 20;
     w.el.style.zIndex = ++WM.z;
   }
   w.el.classList.toggle('fl', w.float);
   layout(w.ws); fx(()=>stampBlocks(3));
 }
-function moveTo(w,n){
+/* send a window to workspace n (0 = scratchpad). silent keeps you where you are */
+function moveTo(w, n, silent){
   if(!w || n===w.ws) return;
   const from = w.ws;
-  w.ws = n; w.fs = false; w.el.classList.remove('isfs','active');
+  w.ws = n; w.fs = false; w.el.classList.remove('active');
   w.el.classList.add('nt'); wsEl[n].appendChild(w.el);
   if(WM.focus[from]===w){ const rest = WM.wins.filter(x=>x.ws===from); WM.focus[from] = rest[rest.length-1] || null; }
   WM.focus[n] = w;
   layout(from); layout(n); void w.el.offsetWidth; w.el.classList.remove('nt');
-  gotoWS(n); focusWin(w,'key');
+  if(silent){
+    const f = WM.focus[curWs()]; if(f) focusWin(f,'silent'); else renderTitle();
+    fx(()=>{ SFX.back(); stampBlocks(3); });
+    return;
+  }
+  showWs(n); focusWin(w,'key');
 }
+const minimize = w => { if(w) w.ws===0 ? moveTo(w, WM.ws) : moveTo(w, 0, true); };
 function swapWin(a,b){
   const i = WM.wins.indexOf(a), j = WM.wins.indexOf(b);
   if(i<0 || j<0) return;
   [WM.wins[i], WM.wins[j]] = [WM.wins[j], WM.wins[i]];
-  if(a.fs || b.fs){ const t=a.fs; a.fs=b.fs; b.fs=t; }
+  if(a.fs || b.fs){ const t = a.fs; a.fs = b.fs; b.fs = t; }
   layout(a.ws);
 }
 function neighbor(w,dir){
@@ -1582,17 +1741,25 @@ function neighbor(w,dir){
     const ok = dir==='l' ? dx<-5 : dir==='r' ? dx>5 : dir==='u' ? dy<-5 : dy>5;
     if(!ok) return;
     const d = (dir==='l'||dir==='r') ? Math.abs(dx)+Math.abs(dy)*2 : Math.abs(dy)+Math.abs(dx)*2;
-    if(d<bd){ bd=d; best=x; }
+    if(d<bd){ bd = d; best = x; }
   });
   return best;
 }
 function cycle(step){
-  const list = WM.wins.filter(x=>x.ws===WM.ws); if(!list.length) return;
-  const i = list.indexOf(WM.focus[WM.ws]);
+  const list = WM.wins.filter(x=>x.ws===curWs()); if(!list.length) return;
+  const i = list.indexOf(WM.focus[curWs()]);
   focusWin(list[((i+step)%list.length+list.length)%list.length],'key');
 }
 
-/* titlebar: drag swaps tiles, moves floats. corner: resizes floats */
+/* ===== mouse: titles, edges, gaps, alt + drag ===== */
+const CUR = $('cursor');
+function setCur(v){ v = v || ''; if(CUR.dataset.rz!==v){ CUR.dataset.rz = v; CUR.classList.toggle('rz-on', !!v); } }
+document.addEventListener('mousemove', e=>{
+  if(drag) return;
+  const h = e.target.closest && e.target.closest('[data-cur]');
+  setCur(h ? h.dataset.cur : (e.altKey && e.target.closest && e.target.closest('.win') ? 'move' : ''));
+}, {passive:true});
+
 function bindWin(w){
   const el = w.el, bar = el.querySelector('.bar');
   el.addEventListener('mouseenter', e=>{
@@ -1600,60 +1767,200 @@ function bindWin(w){
     if(drag || isMob() || $('launcher').classList.contains('open') || !WM.wins.includes(w)) return;
     if(!el.classList.contains('active')) focusWin(w,'hover');
   });
-  el.addEventListener('pointerdown', ()=>{
+  el.addEventListener('pointerdown', e=>{
     if(!WM.wins.includes(w)) return;
     if(!el.classList.contains('active')) focusWin(w,'click');
     else if(w.float) el.style.zIndex = ++WM.z;
+    if(e.altKey && !isMob()){
+      if(e.button===0) startDrag(e, w, 'move');
+      else if(e.button===2){
+        if(w.float){ const r = el.getBoundingClientRect(); startDrag(e, w, 'size', (e.clientY<r.top+r.height/2?'n':'s')+(e.clientX<r.left+r.width/2?'w':'e')); }
+        else startDrag(e, w, 'tsize');
+      }
+    }
   }, true);
   bar.addEventListener('click', e=>{
     const b = e.target.closest('[data-c]'); if(!b) return;
-    const c = b.dataset.c; c==='close' ? kill(w) : c==='fs' ? toggleFs(w) : toggleFloat(w);
+    const c = b.dataset.c;
+    c==='close' ? kill(w) : c==='fs' ? toggleFs(w) : c==='min' ? minimize(w) : toggleFloat(w);
   });
   bar.addEventListener('dblclick', e=>{ if(!e.target.closest('[data-c]')) toggleFs(w); });
-  bar.addEventListener('pointerdown', e=>startDrag(e,w,'move'));
-  el.querySelector('.rz').addEventListener('pointerdown', e=>startDrag(e,w,'size'));
+  bar.addEventListener('pointerdown', e=>{ if(!e.altKey && e.button===0) startDrag(e, w, 'move'); });
+  el.querySelectorAll('.rz').forEach(h=>h.addEventListener('pointerdown', e=>{ if(e.button===0 && w.float) startDrag(e, w, 'size', h.dataset.e); }));
 }
-function startDrag(e,w,mode){
-  if(e.button!==0 || e.target.closest('[data-c]') || isMob()) return;
-  e.preventDefault();
-  drag = { w, mode, sx:e.clientX, sy:e.clientY, ox:w.fx, oy:w.fy, ow:w.fw, oh:w.fh, moved:false };
+function beginDrag(e, d){
+  e.preventDefault(); e.stopPropagation();
+  drag = Object.assign({ sx:e.clientX, sy:e.clientY, lx:e.clientX, ly:e.clientY, moved:false }, d);
   document.body.classList.add('wm-drag');
+  if(d.mode!=='move') document.body.classList.add('wm-live');
+  setCur(d.cur);
   addEventListener('pointermove', onDrag);
   addEventListener('pointerup', endDrag, {once:true});
 }
+function startDrag(e, w, mode, edges){
+  if(isMob()) return;
+  if(mode==='move' && e.target.closest('[data-c]')) return;
+  const d = { w, mode, edges, ox:w.fx, oy:w.fy, ow:w.fw, oh:w.fh, cur: mode==='move' ? 'move' : mode==='size' ? CURS[edges] : 'nwse' };
+  if(mode==='tsize'){
+    const r = w.el.getBoundingClientRect(), es = edgeSplits(w);
+    const hx = e.clientX > r.left+r.width/2 ? (es.r || es.l) : (es.l || es.r);
+    const vy = e.clientY > r.top+r.height/2 ? (es.b || es.t) : (es.t || es.b);
+    if(!hx && !vy) return;
+    d.hx = hx ? hx.d : -1; d.vy = vy ? vy.d : -1;
+    lockSplits(w.ws);
+  }
+  beginDrag(e, d);
+}
+function startSplit(e, ws, dd){
+  if(isMob()) return;
+  const sp = (WM.splits[ws]||[]).find(s=>s.d===dd); if(!sp) return;
+  lockSplits(ws);
+  beginDrag(e, { mode:'split', ws, dd, cur: sp.horiz ? 'ew' : 'ns' });
+  renderSplitters(ws, false);
+}
 function tiledAt(x,y,self){
   return WM.wins.find(w=>{
-    if(w.ws!==WM.ws || w.float || w===self) return false;
+    if(w.ws!==curWs() || w.float || w===self) return false;
     const r = w.el.getBoundingClientRect();
     return x>=r.left && x<=r.right && y>=r.top && y<=r.bottom;
   });
 }
+const barWsAt = (x,y) => { const el = document.elementFromPoint(x,y); return el && el.closest ? el.closest('.ws-btn') : null; };
 function onDrag(e){
   const d = drag; if(!d) return;
-  const dx = e.clientX-d.sx, dy = e.clientY-d.sy;
-  if(!d.moved && Math.hypot(dx,dy)<5) return;
-  if(!d.moved){ d.moved = true; d.w.el.classList.add('drag'); }
+  const dx = e.clientX-d.sx, dy = e.clientY-d.sy, ix = e.clientX-d.lx, iy = e.clientY-d.ly;
+  d.lx = e.clientX; d.ly = e.clientY;
+  if(!d.moved && Math.hypot(dx,dy)<4) return;
+  if(!d.moved){ d.moved = true; if(d.mode==='move') d.w.el.classList.add('drag'); }
   const w = d.w;
-  if(d.mode==='size'){ w.fw = Math.max(280,d.ow+dx); w.fh = Math.max(170,d.oh+dy); place(w,{x:w.fx,y:w.fy,w:w.fw,h:w.fh}); }
-  else if(w.float){ w.fx = d.ox+dx; w.fy = d.oy+dy; place(w,{x:w.fx,y:w.fy,w:w.fw,h:w.fh}); }
+  if(d.mode==='split'){
+    const sp = WM.splits[d.ws].find(s=>s.d===d.dd); if(!sp) return;
+    const R = (WM.ratios[d.ws] ||= []);
+    R[d.dd] = clamp(sp.horiz ? (e.clientX-sp.r.x-GI/2)/(sp.r.w-GI) : (e.clientY-sp.r.y-GI/2)/(sp.r.h-GI), .12, .88);
+    layout(d.ws); return;
+  }
+  if(d.mode==='tsize'){
+    const S = WM.splits[w.ws], a = S.find(s=>s.d===d.hx), b = S.find(s=>s.d===d.vy);
+    if(a && ix) moveSplit(w.ws, a, ix);
+    if(b && iy) moveSplit(w.ws, b, iy);
+    layout(w.ws); return;
+  }
+  if(d.mode==='size'){
+    const E = d.edges;
+    if(E.includes('e')) w.fw = Math.max(MINW, d.ow+dx);
+    if(E.includes('s')) w.fh = Math.max(MINH, d.oh+dy);
+    if(E.includes('w')){ const nw = Math.max(MINW, d.ow-dx); w.fx = d.ox+d.ow-nw; w.fw = nw; }
+    if(E.includes('n')){ const nh = Math.max(MINH, d.oh-dy); w.fy = d.oy+d.oh-nh; w.fh = nh; }
+    place(w,{x:w.fx,y:w.fy,w:w.fw,h:w.fh}); return;
+  }
+  const bw = barWsAt(e.clientX,e.clientY);
+  document.querySelectorAll('.ws-btn').forEach(b=>b.classList.toggle('drop', b===bw));
+  if(w.float){ w.fx = d.ox+dx; w.fy = d.oy+dy; place(w,{x:w.fx,y:w.fy,w:w.fw,h:w.fh}); }
   else {
     w.el.style.transform = `translate(${dx}px,${dy}px) scale(.96)`;
-    const t = tiledAt(e.clientX,e.clientY,w);
+    const t = bw ? null : tiledAt(e.clientX,e.clientY,w);
     WM.wins.forEach(x=>x.el.classList.toggle('drop', x===t));
   }
 }
 function endDrag(e){
   const d = drag; drag = null;
   removeEventListener('pointermove', onDrag);
-  document.body.classList.remove('wm-drag');
+  document.body.classList.remove('wm-drag','wm-live');
+  document.querySelectorAll('.ws-btn.drop').forEach(b=>b.classList.remove('drop'));
+  setCur('');
   if(!d) return;
+  if(d.mode==='split'){ renderSplitters(d.ws, false); saveSoon(); return; }
   d.w.el.classList.remove('drag');
-  if(d.mode==='move' && !d.w.float && d.moved){
-    d.w.el.style.transform = '';
-    const t = tiledAt(e.clientX,e.clientY,d.w);
+  if(d.mode==='move' && d.moved){
+    const bw = barWsAt(e.clientX,e.clientY);
+    if(!d.w.float) d.w.el.style.transform = '';
     WM.wins.forEach(x=>x.el.classList.remove('drop'));
-    if(t){ swapWin(d.w,t); fx(()=>stampBlocks(3)); } else layout(d.w.ws);
+    if(bw && +bw.dataset.ws!==d.w.ws){ moveTo(d.w, +bw.dataset.ws); return; }
+    if(!d.w.float){
+      const t = tiledAt(e.clientX,e.clientY,d.w);
+      if(t){ swapWin(d.w,t); fx(()=>stampBlocks(3)); } else layout(d.w.ws);
+    }
   }
+  saveSoon();
+}
+
+/* ===== right-click a title: window menu ===== */
+let ctxW = null;
+function openCtx(w, x, y){
+  ctxW = w;
+  const m = $('ctx');
+  m.innerHTML = `<div class="ch">${esc(w.cls)}</div>
+    <button data-k="float"><span>${w.float?'Tile':'Float'}</span><kbd>alt v</kbd></button>
+    <button data-k="fs"><span>${w.fs?'Leave fullscreen':'Fullscreen'}</span><kbd>alt f</kbd></button>
+    ${w.float?'':'<button data-k="split"><span>Flip split</span><kbd>alt t</kbd></button>'}
+    <button data-k="min"><span>${w.ws===0?'Restore':'Minimize'}</span><kbd>alt shift s</kbd></button>
+    <div class="crow"><span>Send to</span>${ROMAN.map((r,i)=>`<button data-k="ws" data-n="${i+1}" class="${w.ws===i+1?'on':''}">${r}</button>`).join('')}</div>
+    <hr><button data-k="close" class="danger"><span>Close</span><kbd>alt q</kbd></button>`;
+  m.classList.add('open');
+  const r = m.getBoundingClientRect();
+  m.style.left = Math.max(6, Math.min(x, innerWidth-r.width-6))+'px';
+  m.style.top = Math.max(6, Math.min(y, innerHeight-r.height-6))+'px';
+  fx(()=>{ SFX.hover(); stampBlocks(2); });
+}
+function closeCtx(){ $('ctx').classList.remove('open'); ctxW = null; }
+$('ctx').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-k]'); if(!b || !ctxW) return;
+  const w = ctxW, k = b.dataset.k; closeCtx();
+  if(!WM.wins.includes(w)) return;
+  if(k==='float') toggleFloat(w); else if(k==='fs') toggleFs(w); else if(k==='split') toggleSplit(w);
+  else if(k==='min') minimize(w); else if(k==='close') kill(w); else if(k==='ws') moveTo(w, +b.dataset.n);
+});
+document.addEventListener('pointerdown', e=>{ if(ctxW && !e.target.closest('#ctx')) closeCtx(); }, true);
+
+/* ===== session: windows, workspaces and splits survive a reload ===== */
+const SAVE_KEY = 'syst3mc0r3.hypr.v1';
+let saveT = 0, restoring = false;
+function saveSoon(){ if(restoring) return; clearTimeout(saveT); saveT = setTimeout(save, 400); }
+function save(){
+  if(restoring) return;
+  try{
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ v:1, ws:WM.ws, ratios:WM.ratios, orient:WM.orient, lock:WM.lock, lockN:WM.lockN,
+      wins: WM.wins.map(w=>({ app:w.app, ws:w.ws, float:w.float, fs:w.fs, f:WM.focus[w.ws]===w ? 1 : 0,
+        g: w.float ? [w.fx,w.fy,w.fw,w.fh].map(Math.round) : null, arg: w.app==='imv' ? w.imv : undefined })) }));
+  }catch(e){}
+}
+addEventListener('pagehide', save);
+function restore(){
+  let S = null;
+  try{ S = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); }catch(e){}
+  if(!S || S.v!==1 || !Array.isArray(S.wins) || !S.wins.length) return false;
+  restoring = true;
+  try{
+    WM.ratios = S.ratios || {}; WM.orient = S.orient || {};
+    S.wins.forEach(s=>{
+      if(!APPS[s.app]) return;
+      if(s.app==='imv' && !(s.arg && WALLSETS[s.arg.key])) return;
+      const ws = Number.isInteger(s.ws) && s.ws>=0 && s.ws<=WS_N ? s.ws : 1;
+      const w = spawn(s.app, { ws, quiet:true, how:'silent', arg:s.arg });
+      if(!w) return;
+      if(!isMob() && s.float && Array.isArray(s.g)){ w.float = true; w.el.classList.add('fl'); [w.fx,w.fy,w.fw,w.fh] = s.g; }
+      else if(!s.float && w.float){ w.float = false; w.el.classList.remove('fl'); }
+      w.fs = !!s.fs && !w.float;
+      if(s.f) WM.focus[ws] = w;
+    });
+  }catch(e){
+    console.warn('restore failed', e);
+    WM.wins.forEach(w=>w.el.remove()); WM.wins = []; WM.focus = {}; WM.ratios = {}; WM.orient = {}; WM.lock = {}; WM.lockN = {};
+    restoring = false; return false;
+  }
+  restoring = false;
+  if(!WM.wins.length) return false;
+  WM.lock = S.lock || {}; WM.lockN = S.lockN || {};
+  layoutAll();
+  const n = clamp(S.ws|0 || 1, 1, WS_N);
+  if(n!==WM.ws) gotoWS(n, true);
+  const f = WM.focus[WM.ws]; if(f) focusWin(f,'silent');
+  return true;
+}
+function resetDesktop(){
+  restoring = true;
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  location.reload();
 }
 
 /* ============================================================
@@ -1669,7 +1976,7 @@ const APPS = {
   imv:    { cls:'imv', title:'', float:true, size:[680,400], single:true, build:buildImv, update:showImv, onKey:imvKey },
   about:  { cls:'about.txt', title:'SYST3M C0R3', float:true, size:[520,460], single:true, build:buildAbout },
   wallet: { cls:'wallet', title:'your holdings', float:true, size:[430,290], single:true, build:buildWallet },
-  keys:   { cls:'keybinds', title:'cheatsheet', float:true, size:[560,600], single:true, build:buildKeys }
+  keys:   { cls:'keybinds', title:'cheatsheet', float:true, size:[580,680], single:true, build:buildKeys }
 };
 
 function buildDS(w){
@@ -1793,10 +2100,14 @@ function buildWallet(w){
 }
 const KEYS = [
   ['alt + enter','terminal'], ['alt + d','launcher · alt + r too'], ['alt + q','close window'],
-  ['alt + f','fullscreen · leaving it makes that window master'], ['alt + v','float or tile'], ['alt + e','collections'],
+  ['alt + f','fullscreen · leaving it makes that window master'], ['alt + v','float or tile'], ['alt + t','flip the split'],
+  ['alt + s','show or hide the scratchpad'], ['alt + shift + s','minimize to the scratchpad, or restore'], ['alt + e','collections'],
   ['alt + 1 to 5','workspace'], ['alt + shift + 1 to 5','send window to workspace'], ['alt + arrows','move focus · h j k l too'],
-  ['alt + shift + arrows','swap windows'], ['alt + tab','cycle focus'], ['alt + minus / equals','master split size'],
-  ['alt + /','this sheet'], ['esc','close a dialog, leave fullscreen'], ['drag a title','swap tiles, move floating windows'],
+  ['alt + shift + arrows','swap windows'], ['alt + ctrl + arrows','resize window'], ['alt + tab','cycle focus'],
+  ['alt + minus / equals','master split size'], ['alt + /','this sheet'], ['esc','close a menu or dialog, leave fullscreen'],
+  ['drag a gap','resize tiles · double-click a gap resets it'], ['drag a floating edge','resize'],
+  ['drag a title','swap tiles, move floats · drop on a workspace number to send it'],
+  ['alt + left drag','move any window'], ['alt + right drag','resize any window'], ['right-click a title','window menu'],
   ['double-click a title','fullscreen'], ['right-click the wallpaper','launcher'], ['scroll on sfx or amb','volume']
 ];
 function buildKeys(w){
@@ -1815,7 +2126,7 @@ const DIRS = { '~':['collections/','about.txt','keybinds.txt','wallet'], '~/coll
 const LINKS = [['datastreamers · opensea',DS.opensea],['datastreamers · paper',DS.paper],['corrupted.pips · opensea','https://opensea.io/collection/corrupted-pips-v3'],
   ['pixel.pips','https://pixelpips.cash'],['pixel.pips · x','https://x.com/pixelpips404']];
 const HELP = [['fastfetch','system info'],['ls · cd · cat','look around'],['open <name>','open a window (or just type the name)'],
-  ['decode','read about.txt'],['links','where to buy and read'],['hyprctl','clients · workspaces · dispatch'],['sfx · ambience','on, off, or 0 to 100'],
+  ['decode','read about.txt'],['links','where to buy and read'],['hyprctl','clients · workspaces · dispatch · reload'],['sfx · ambience','on, off, or 0 to 100'],
   ['wallet','connect a wallet'],['clear · history · exit','the usual']];
 const CMDS = ['help','fastfetch','neofetch','ls','cd','cat','open','decode','links','hyprctl','sfx','ambience','wallet','clear','history','exit','whoami','uname','date','echo', ...Object.keys(OPEN)];
 
@@ -1933,24 +2244,29 @@ function trun(T,raw){
 function hyprctl(T,args){
   const [sub,...rest] = args;
   if(sub==='clients'){
-    tprint(T, WM.wins.map(w=>`Window ${w.id} -> ${esc(w.cls)}:\n\tworkspace: ${w.ws}\n\tfloating: ${+w.float}\n\tfullscreen: ${+w.fs}\n\ttitle: ${esc(w.title)}`).join('\n\n') || 'no clients');
+    tprint(T, WM.wins.map(w=>`Window ${w.id} -> ${esc(w.cls)}:\n\tworkspace: ${w.ws===0?'special':w.ws}\n\tfloating: ${+w.float}\n\tfullscreen: ${+w.fs}\n\ttitle: ${esc(w.title)}`).join('\n\n') || 'no clients');
   } else if(sub==='workspaces'){
     tprint(T, ROMAN.map((r,i)=>`workspace ID ${i+1}${i+1===WM.ws?' <span class="t-r">active</span>':''}\n\twindows: ${WM.wins.filter(w=>w.ws===i+1).length}`).join('\n'));
   } else if(sub==='dispatch'){
-    const [d,...v] = rest, f = WM.focus[WM.ws];
+    const [d,...v] = rest, f = WM.focus[curWs()];
     if(d==='workspace') gotoWS(+v[0]||1);
     else if(d==='exec' && OPEN[v[0]]) spawn(OPEN[v[0]]);
     else if(d==='killactive') kill(f);
     else if(d==='fullscreen') toggleFs(f);
     else if(d==='togglefloating') toggleFloat(f);
-    else { tprint(T, 'dispatch: workspace N · exec NAME · killactive · fullscreen · togglefloating'); return; }
+    else if(d==='togglesplit') toggleSplit(f);
+    else if(d==='togglespecialworkspace') setSpecial(!WM.special);
+    else if(d==='movetoworkspace' && v[0]) moveTo(f, v[0]==='special' ? 0 : clamp(+v[0]||1,1,WS_N));
+    else if(d==='resizeactive') resizeActive(f, +v[0]||0, +v[1]||0);
+    else { tprint(T, 'dispatch: workspace N · exec NAME · killactive · fullscreen · togglefloating · togglesplit · togglespecialworkspace · movetoworkspace N · resizeactive X Y'); return; }
     tprint(T,'ok');
-  } else tprint(T, 'usage: hyprctl clients | workspaces | dispatch …');
+  } else if(sub==='reload'){ tprint(T, 'ok · layout reset'); setTimeout(resetDesktop, 500); }
+  else tprint(T, 'usage: hyprctl clients | workspaces | dispatch … | reload');
 }
 function complete(T){
   const v = T.input.value, parts = v.split(/\s+/), last = parts[parts.length-1];
   const pool = parts.length<2 ? CMDS
-    : parts[0]==='hyprctl' ? (parts.length===2 ? ['clients','workspaces','dispatch'] : ['workspace','exec','killactive','fullscreen','togglefloating'])
+    : parts[0]==='hyprctl' ? (parts.length===2 ? ['clients','workspaces','dispatch','reload'] : ['workspace','exec','killactive','fullscreen','togglefloating','togglesplit','togglespecialworkspace','movetoworkspace','resizeactive'])
     : [...(DIRS[T.cwd]||[]), ...Object.keys(OPEN), 'collections/'];
   const hits = [...new Set(pool.filter(c=>c.startsWith(last)))];
   if(hits.length===1){ parts[parts.length-1] = hits[0]; T.input.value = parts.join(' ') + (hits[0].endsWith('/')?'':' '); }
@@ -1970,6 +2286,8 @@ const LAUNCH = [
   { k:'about', d:'about.txt', app:'about' },
   { k:'wallet', d:'your holdings', app:'wallet' },
   { k:'keybinds', d:'cheatsheet', app:'keys' },
+  { k:'scratchpad', d:'minimized windows', run:()=>setSpecial(true) },
+  { k:'reset desktop', d:'back to the default layout', run:resetDesktop },
   ...LINKS.map(([k,u])=>({ k, d:u.replace(/^https:\/\//,''), url:u }))
 ];
 let lsel = 0, lres = [];
@@ -2006,7 +2324,7 @@ function openUrl(u){ const a = document.createElement('a'); a.href = u; a.target
 function runL(i){
   const x = lres[i]; if(!x) return;
   closeLauncher();
-  x.it.url ? openUrl(x.it.url) : spawn(x.it.app);
+  x.it.url ? openUrl(x.it.url) : x.it.run ? x.it.run() : spawn(x.it.app);
 }
 $('lin').addEventListener('input', ()=>{ lsel = 0; renderL(); });
 $('llist').addEventListener('click', e=>{ const r = e.target.closest('.lrow[data-i]'); if(r) runL(+r.dataset.i); });
@@ -2027,9 +2345,10 @@ function launcherKey(e){
 const DIRK = { ArrowLeft:'l', ArrowRight:'r', ArrowUp:'u', ArrowDown:'d', KeyH:'l', KeyL:'r', KeyK:'u', KeyJ:'d' };
 addEventListener('keydown', e=>{
   if($('launcher').classList.contains('open')){ launcherKey(e); return; }
-  const mod = e.altKey, f = WM.focus[WM.ws], typing = e.target.matches && e.target.matches('input, textarea');
+  if(ctxW && e.key==='Escape'){ closeCtx(); return; }
+  const mod = e.altKey, f = WM.focus[curWs()], typing = e.target.matches && e.target.matches('input, textarea');
   if(e.key==='Escape'){
-    if(f && DIALOGS.includes(f.app)) kill(f); else if(f && f.fs) toggleFs(f);
+    if(f && DIALOGS.includes(f.app)) kill(f); else if(f && f.fs) toggleFs(f); else if(WM.special) setSpecial(false);
     return;
   }
   if(!mod){
@@ -2040,11 +2359,14 @@ addEventListener('keydown', e=>{
   }
   const c = e.code, sh = e.shiftKey;
   let hit = true;
-  if(c==='Enter' || c==='NumpadEnter') spawn('term');
+  if(e.ctrlKey && DIRK[c]){ const d = DIRK[c]; resizeActive(f, d==='r' ? 40 : d==='l' ? -40 : 0, d==='d' ? 40 : d==='u' ? -40 : 0); }
+  else if(c==='Enter' || c==='NumpadEnter') spawn('term');
   else if(c==='KeyD' || c==='KeyR') openLauncher();
   else if(c==='KeyQ' || c==='KeyC') kill(f);
   else if(c==='KeyF') toggleFs(f);
   else if(c==='KeyV') toggleFloat(f);
+  else if(c==='KeyT') toggleSplit(f);
+  else if(c==='KeyS'){ if(sh) minimize(f); else setSpecial(!WM.special); }
   else if(c==='KeyE') spawn('files');
   else if(c==='Slash') spawn('keys');
   else if(/^Digit[1-5]$/.test(c)){ const n = +c.slice(5); sh ? moveTo(f,n) : gotoWS(n); }
@@ -2055,15 +2377,17 @@ addEventListener('keydown', e=>{
     }
   }
   else if(c==='Tab') cycle(sh ? -1 : 1);
-  else if(c==='Minus'){ WM.split = Math.max(.3, WM.split-.04); layout(); }
-  else if(c==='Equal'){ WM.split = Math.min(.75, WM.split+.04); layout(); }
+  else if(c==='Minus' || c==='Equal'){ const R = (WM.ratios[curWs()] ||= []); R[0] = clamp((R[0] ?? .56) + (c==='Equal' ? .04 : -.04), .12, .88); layout(); }
   else hit = false;
   if(hit){ e.preventDefault(); e.stopPropagation(); }
 }, true);
 
-/* right-click the wallpaper: launcher */
+/* right-click: alt = resize, a title = window menu, the wallpaper = launcher */
 document.addEventListener('contextmenu', e=>{
-  if(e.target.closest('.win, #waybar, #launcher, .note, .gbar')) return;
+  if(e.altKey){ e.preventDefault(); return; }
+  const bar = e.target.closest('.win .bar');
+  if(bar){ e.preventDefault(); const w = byEl(bar.closest('.win')); if(w) openCtx(w, e.clientX, e.clientY); return; }
+  if(e.target.closest('.win, #waybar, #launcher, .note, .gbar, #ctx')) return;
   e.preventDefault(); openLauncher();
 });
 /* swipe workspaces on a phone */
@@ -2201,18 +2525,22 @@ async function connectWallet(){
    ============================================================ */
 (function boot(){
   paintSnd(); walletLabel();
-  spawn('ds',  {ws:1, quiet:true, how:'silent'});
-  spawn('pips',{ws:2, quiet:true});
-  spawn('pp',  {ws:3, quiet:true});
-  setTimeout(()=>spawn('term', {ws:1, quiet:true, how:'silent'}), 170);
-  setTimeout(()=>{
-    spawn('files',{ws:1, quiet:true, how:'silent'});
-    focusWin(WM.wins.find(w=>w.app==='ds'),'silent');
-  }, 340);
+  const back = restore();
+  if(!back){
+    spawn('ds',  {ws:1, quiet:true, how:'silent'});
+    spawn('pips',{ws:2, quiet:true});
+    spawn('pp',  {ws:3, quiet:true});
+    setTimeout(()=>spawn('term', {ws:1, quiet:true, how:'silent'}), 170);
+    setTimeout(()=>{
+      spawn('files',{ws:1, quiet:true, how:'silent'});
+      focusWin(WM.wins.find(w=>w.app==='ds'),'silent');
+    }, 340);
+  }
   setTimeout(()=>notify('Datastreamers', '<b>minted out</b> · 1,000 / 1,000 on Ink', 'var(--ds)'), 1100);
   setTimeout(()=>notify('Hyprland', isMob()
     ? 'tap the bars up top to launch · swipe for workspaces'
-    : '<b>alt + enter</b> terminal · <b>alt + d</b> launcher · <b>alt + 1 to 5</b> workspaces · <b>alt + /</b> keybinds', null, 7000), 1900);
+    : back ? '<b>session restored</b> · <b>alt + /</b> keybinds · <b>hyprctl reload</b> in a terminal resets the layout'
+    : '<b>alt + enter</b> terminal · <b>alt + d</b> launcher · drag the gaps to resize · <b>alt + /</b> keybinds', null, 7000), 1900);
 })();
 </script>
 </body>
